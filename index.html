@@ -102,7 +102,7 @@ h2{font-weight:400;font-size:clamp(32px,4.3vw,60px);line-height:1.04;letter-spac
 .ap li:last-child{border-bottom:1px solid var(--line)}
 .ap li b{font-weight:500;letter-spacing:-.02em}
 .ap li span{color:var(--soft)}
-@media(max-width:860px){.ap{grid-template-columns:minmax(0,1fr)}.ap figure{aspect-ratio:16/10}.ap li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:860px){.ap{grid-template-columns:minmax(0,1fr);gap:0}.ap>div{display:contents}.ap .lab{order:1}.ap h2{order:2}.ap figure{order:3;aspect-ratio:1/1;margin-top:36px}.ap ol{order:4}.ap li{grid-template-columns:minmax(0,1fr);gap:4px}}
 
 /* founder */
 .fd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:end}
@@ -234,8 +234,8 @@ footer .brand .mk{width:20px;height:20px}
   <a class="mail rv d1" href="mailto:contact@nairion.com"><i></i>contact@nairion.com</a>
   <div class="team rv d2">
    <div><b>Sevan Louis</b><span>Founder &amp; Principal</span><a href="mailto:sevan@nairion.com">sevan@nairion.com</a></div>
-   <div><b>Mike</b><span>Relationships</span><a href="mailto:mike@nairion.com">mike@nairion.com</a></div>
-   <div><b>Technology</b><span>Chief Technology Officer</span><a href="mailto:tech@nairion.com">tech@nairion.com</a></div>
+   <div><b>Mike Harrington</b><span>Relationships</span><a href="mailto:mike@nairion.com">mike@nairion.com</a></div>
+   <div><b>Daniel Whitaker</b><span>Chief Technology Officer</span><a href="mailto:tech@nairion.com">tech@nairion.com</a></div>
   </div>
  </div>
 </section>
@@ -321,7 +321,7 @@ function liquid(id,src,axf,idle){
   const t0=performance.now();
   const loop=now=>{
    if(vis){
-    if(idle&&mrT===0){tx2=.5+.25*Math.sin(now/2300);ty2=.55+.2*Math.cos(now/3100);}
+    if(idle){tx2=.5+.3*Math.sin(now/1900);ty2=.45+.3*Math.cos(now/2600);mrT=.75;}
     mx+=(tx2-mx)*.08;my+=(ty2-my)*.08;mr+=(mrT-mr)*.04;
     gl.uniform1f(uT,reduce?0:(now-t0)/1000);gl.uniform2f(uM,mx,my);gl.uniform1f(uMr,reduce?0:mr);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -332,7 +332,7 @@ function liquid(id,src,axf,idle){
  };
 }
 liquid('gl','img/river.jpg',()=>innerWidth<760?.82:.72,false);
-liquid('gl3','img/growth.jpg',()=>.5,false);
+liquid('gl3','img/growth.jpg',()=>.5,matchMedia('(hover: none)').matches);
 
 /* contact band: slow liquid metal surface in the dark */
 const FS2 = `precision highp float;varying vec2 v;uniform vec2 res;uniform float t;${NOISE}
@@ -386,7 +386,7 @@ const play=m=>{
  requestAnimationFrame(step);
 };
 marks.forEach(m=>{ const br=m.svg.closest('.brand'); br.addEventListener('pointerenter',()=>play(m)); br.addEventListener('touchstart',()=>play(m),{passive:true}); });
-if(marks[0]&&!reduce){ setTimeout(()=>play(marks[0]),800); setInterval(()=>{ if(scrollY<innerHeight*.6&&!document.hidden) play(marks[0]); },9000); }
+if(marks[0]&&!reduce){ setTimeout(()=>play(marks[0]),700); setInterval(()=>{ if(!document.hidden) play(marks[0]); },4800); }
 }
 </script>
 </body>
