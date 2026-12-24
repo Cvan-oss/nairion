@@ -450,7 +450,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
    <label class="full">Case name, tender or company<input name="ref" placeholder="e.g. In re Company, No. 25-10000, or a tender reference"></label>
    <label class="full">What we should know<textarea name="msg"></textarea></label>
   </form>
-  <div class="foot"><small>Your message opens in your email app, addressed to contact@nairion.com. Please do not send sealed or privileged material at this stage.</small><button class="btn" type="submit" form="mf">Send <span>→</span></button></div>
+  <div class="foot"><small>Sent to contact@nairion.com and read by the team. Please do not send sealed or privileged material at this stage.</small><button class="btn" type="submit" form="mf">Send <span>→</span></button></div>
  </div>
 </div>
 
@@ -467,10 +467,16 @@ const closeM=()=>{ md.classList.remove('open'); document.body.style.overflow='';
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',openM));
 md.addEventListener('click',e=>{ if(e.target===md||e.target.closest('[data-close]')) closeM(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
-mf.addEventListener('submit',e=>{ e.preventDefault(); const f=new FormData(mf);
+mf.addEventListener('submit',async e=>{ e.preventDefault(); const f=new FormData(mf);
  const sub=`${f.get('matter')} · ${f.get('ref')||f.get('name')}`;
  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nRole: ${f.get('role')}\nMatter: ${f.get('matter')}\nReference: ${f.get('ref')}\n\n${f.get('msg')}`;
- location.href=`mailto:contact@nairion.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; });
+ const note=md.querySelector('.foot small'), btn=md.querySelector('.foot .btn');
+ f.append('access_key','b3ec2887-cbd5-4dac-941a-cf893d19709e'); f.append('subject','Nairion: '+sub); f.append('from_name','nairion.com'); f.append('source','modal');
+ btn.disabled=true; note.textContent='Sending…';
+ try{ const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:f}); const j=await res.json();
+  if(!j.success) throw 0; mf.reset(); note.textContent='Received. We reply in writing, usually within one business day.'; }
+ catch(_){ note.textContent='Opening your email app instead…'; location.href=`mailto:contact@nairion.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; }
+ btn.disabled=false; });
 
 /* nav background after the hero */
 const nav = document.getElementById('nav');
@@ -500,7 +506,7 @@ function prog(gl, fs){
 }
 
 /* hero: the chrome river flows, catches a travelling sheen and ripples under the cursor */
-const FS1 = `precision highp float;varying vec2 v;uniform sampler2D tex;uniform vec2 res,img,mouse;uniform float t,mr,ax;${NOISE}
+const FS1 = `precision highp float;varying vec2 v;uniform sampler2D tex;uniform vec2 res,img,mouse;uniform float t,mr,ax,bs;uniform vec3 tr[14];${NOISE}
 void main(){
  vec2 uv=v;uv.y=1.-uv.y;
  float ra=res.x/res.y, ia=img.x/img.y; vec2 s=vec2(1.);
@@ -514,11 +520,22 @@ void main(){
  vec2 mu=mouse; vec2 d=(uv-mu)*vec2(ra,1.); float r=length(d);
  float ring=sin(r*42.-t*5.)*exp(-r*7.)*mr;
  vec2 off=flow*.012*m + normalize(d+1e-5)*ring*.006;
+ float wv=0.;
+ for(int i=0;i<14;i++){
+  vec3 P=tr[i]; if(P.z<0.) continue;
+  vec2 dd=(uv-P.xy)*vec2(ra,1.); float rr=length(dd), front=bs*.6+P.z*bs*5.;
+  float a=exp(-P.z*2.2)*exp(-abs(rr-front)/(bs*.8))*exp(-rr/(bs*9.));
+  float w=sin((rr-front)/(bs*.32))*a;
+  off+=normalize(dd+1e-5)*w*bs*.16; wv+=w;
+  if(i==0&&P.z<.05){ float dent=exp(-rr*rr/(bs*bs*1.1)); off-=dd*dent*.35; wv-=dent*1.1; }
+ }
+ off*=m;
  vec3 c=texture2D(tex,tu+off).rgb;
  float sheen=pow(.5+.5*sin((tu.x*7.-tu.y*3.)-t*.9),18.);
  float edge=smoothstep(.55,.95,lum)*m;
  c+=sheen*edge*.22;
  c+=vec3(.06,.05,.03)*ring*m;
+ c+=vec3(.17,.16,.14)*wv*m*.8;
  gl_FragColor=vec4(c,1.);
 }`;
 function liquid(id,src,axf,idle){
@@ -531,7 +548,7 @@ function liquid(id,src,axf,idle){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
   const U=k=>gl.getUniformLocation(p,k);
-  const uRes=U('res'),uImg=U('img'),uT=U('t'),uM=U('mouse'),uMr=U('mr'),uAx=U('ax');
+  const uRes=U('res'),uImg=U('img'),uT=U('t'),uM=U('mouse'),uMr=U('mr'),uAx=U('ax'),uTr=U('tr'),uBs=U('bs'); const TR=new Float32Array(42).fill(-1);
   gl.uniform2f(uImg,im.width,im.height);
   let mx=.7,my=.6,tx2=.7,ty2=.6,mr=0,mrT=0;
   const fit=()=>{const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uRes,cv.width,cv.height);gl.uniform1f(uAx,axf());};
@@ -545,7 +562,8 @@ function liquid(id,src,axf,idle){
    if(vis){
     if(idle){tx2=.5+.3*Math.sin(now/1900);ty2=.45+.3*Math.cos(now/2600);mrT=.75;}
     mx+=(tx2-mx)*.08;my+=(ty2-my)*.08;mr+=(mrT-mr)*.04;
-    gl.uniform1f(uT,reduce?0:(now-t0)/1000);gl.uniform2f(uM,mx,my);gl.uniform1f(uMr,reduce?0:mr);
+    gl.uniform1f(uT,reduce?0:(now-t0)/1000);
+    TR.fill(-1); const tl=cv._trail; if(tl){const n=performance.now(); tl.slice(0,14).forEach((q,i)=>{TR[i*3]=q[0];TR[i*3+1]=q[1];TR[i*3+2]=(n-q[2])/1000;}); gl.uniform1f(uBs,cv._bs||.02);} gl.uniform3fv(uTr,TR);gl.uniform2f(uM,mx,my);gl.uniform1f(uMr,reduce?0:mr);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
    }
    if(!reduce) requestAnimationFrame(loop);
@@ -609,23 +627,29 @@ const put=(el,x,y,d,o,sx=1,sy=1)=>{el.style.width=el.style.height=d+'px';el.styl
 (()=>{
  const box=document.getElementById('roll'); if(!box) return;
  const [sh,pe]=box.querySelectorAll('i'), IW=2400,IH=1018;
- const RAW=[[2072,130],[2018,152],[1984,212],[1964,292],[1934,370],[1878,424],[1778,462],[1650,490],[1542,526],[1494,578],[1524,640],[1644,690],[1800,735],[1924,786],[1948,828],[1882,872],[1702,922],[1502,976],[1290,1040]];
+ const RAW=[[2072,130],[2018,152],[1984,212],[1964,292],[1934,370],[1878,424],[1778,462],[1660,498],[1610,528],[1588,582],[1590,640],[1644,690],[1800,735],[1924,786],[1948,828],[1882,872],[1702,922],[1502,976],[1290,1040]];
  const cr=(p0,p1,p2,p3,t)=>{const t2=t*t,t3=t2*t;return [0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3));};
  const S=[]; for(let i=0;i<RAW.length-1;i++){const p0=RAW[Math.max(0,i-1)],p1=RAW[i],p2=RAW[i+1],p3=RAW[Math.min(RAW.length-1,i+2)];for(let j=0;j<20;j++)S.push(cr(p0,p1,p2,p3,j/20));} S.push(RAW[RAW.length-1]);
  const L=[0]; for(let i=1;i<S.length;i++) L.push(L[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));
  const TOT=L[L.length-1], at=d=>{let i=L.findIndex(v=>v>=d);if(i<=0)return S[0];const q=(d-L[i-1])/(L[i]-L[i-1]);return [S[i-1][0]+(S[i][0]-S[i-1][0])*q,S[i-1][1]+(S[i][1]-S[i-1][1])*q];};
  const DUR=7600,POP=420,GAP=900, hero=document.querySelector('.hero');
  let vis=true; new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(hero);
+ const gcv=document.getElementById('gl'), hist=[]; let lastP=0;
  let t0=performance.now();
  const frame=now=>{
   requestAnimationFrame(frame); if(!vis||document.hidden){t0+=16;return;}
   const bw=box.clientWidth,bh=box.clientHeight,c=cover(bw,bh,IW,IH,innerWidth<760?.82:.72,.5);
-  const t=(now-t0)%(DUR+GAP); if(t>DUR){pe.style.opacity=sh.style.opacity=0;return;}
+  const t=(now-t0)%(DUR+GAP); if(t>DUR){pe.style.opacity=sh.style.opacity=0;if(gcv)gcv._trail=hist;return;}
   const u=t/DUR, e=u<.12?(u/.12)*(u/.12)*.12/2*2:u, dist=Math.min(1,.04+.96*Math.pow(u,1.35))*TOT;
   const p=at(dist), prog=dist/TOT, r=(11+prog*30)*c.k*2.2;
   const sc=t<POP?Math.sin((t/POP)*Math.PI/2)*1.18-(t/POP>.8?(t/POP-.8)*.9:0):1;
   const x=c.ox+p[0]*c.k, y=c.oy+p[1]*c.k-r*.42;
-  put(pe,x,y,r,1,sc,sc); put(sh,x+r*.15,y+r*.46,r*1.2,.45,sc,sc*.3);
+  const vib=r*.018*Math.sin(now/55)*Math.min(1,t/POP);
+  put(pe,x,y+vib,r,1,sc,sc); put(sh,x+r*.15,y+r*.46,r*1.2,.45,sc,sc*.3);
+  if(gcv){const cr2=gcv.getBoundingClientRect(),br=box.getBoundingClientRect();
+   const ux=(br.left+x-cr2.left)/cr2.width, uy=(br.top+c.oy+p[1]*c.k-cr2.top)/cr2.height;
+   if(now-lastP>85){hist.unshift([ux,uy,now]);hist.length=Math.min(hist.length,13);lastP=now;}
+   gcv._bs=(r*.5)/cr2.height; gcv._trail=[[ux,uy,now],...hist];}
  };
  if(!reduce) requestAnimationFrame(frame);
 })();
