@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nairion</title>
-<meta name="description" content="Nairion is a private holding in special situations and capital solutions. We locate value stuck in a process, and the lawful way to release it. United States and United Kingdom.">
+<meta name="description" content="Nairion is a private holding. Its houses recover what governments owe companies in insolvency, and write the answers that win the contracts governments award.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nairion.com/">
-<meta property="og:title" content="Nairion · Where capital is blocked, owed or missing.">
-<meta property="og:description" content="Nairion is a private holding in special situations and capital solutions. We locate value stuck in a process, and the lawful way to release it. United States and United Kingdom.">
+<meta property="og:title" content="Nairion · The money between companies and the state.">
+<meta property="og:description" content="Nairion is a private holding. Its houses recover what governments owe companies in insolvency, and write the answers that win the contracts governments award.">
 <meta property="og:image" content="https://nairion.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -146,6 +146,129 @@ footer .brand .mk{width:20px;height:20px}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
 @media(prefers-reduced-motion:reduce){.rv,.hero .rv{opacity:1;transform:none;transition:none;animation:none}.cue::after{animation:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+
+/* v2 */
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -12px rgba(21,23,28,.6)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn.sm{height:38px;padding:0 18px;font-size:14px}
+nav ul{align-items:center}
+@media(max-width:640px){nav ul li:not(:last-child){display:none}}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);background:rgba(255,255,255,.66);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:26px;backdrop-filter:blur(8px)}
+.chip b{background:#efe3c6;color:#6d5626;border-radius:999px;padding:3px 10px;font-weight:500;font-size:12px}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;font-size:13.5px;color:var(--soft)}
+.trust span{display:flex;align-items:center;gap:8px}.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.head2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.head2 p{color:var(--soft);margin:0;max-width:26em}
+@media(max-width:860px){.head2{grid-template-columns:minmax(0,1fr)}}
+.three b small{display:block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.three a{display:inline-flex;margin-top:18px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+/* houses v2 */
+.hs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(48px,6vw,80px)}
+.hc{border-radius:26px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;position:relative;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.hc:hover{transform:translateY(-4px);box-shadow:0 40px 80px -40px rgba(21,23,28,.35)}
+.hc figure{margin:0;aspect-ratio:16/10;overflow:hidden;position:relative}
+.cs{position:absolute;inset:0;pointer-events:none;z-index:2}
+.cn{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(ellipse at 42% 36%,#fbeec8 0,#e6c784 22%,#c9a35c 55%,#9a7535 100%);will-change:transform,opacity;opacity:0}
+.cn.f{box-shadow:inset 0 0 0 1px rgba(120,86,30,.35)}
+.hc figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hc:hover figure img{transform:scale(1.04)}
+.hc .bd{padding:30px 32px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hc .tag{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.hc h3{margin:0;font-weight:400;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.035em;line-height:1.05}
+.hc p{margin:0;max-width:30em}
+.hc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hc li{font-size:13.5px;border-radius:999px;padding:6px 12px}
+.hc .kpi{display:flex;align-items:baseline;gap:14px;margin-top:auto;padding-top:22px}
+.hc .kpi b{font-weight:300;font-size:clamp(40px,4vw,56px);letter-spacing:-.04em;line-height:1}
+.hc .kpi span{font-size:13px;max-width:16em;line-height:1.4}
+.hc .go{font-size:15px;display:flex;align-items:center;gap:10px;margin-top:18px}
+.hc .go i{font-style:normal;transition:transform .4s}.hc:hover .go i{transform:translateX(6px)}
+.hc.dark{background:#15171c;color:#f4f3f0}.hc.dark .tag,.hc.dark p,.hc.dark .kpi span{color:#a9adb4}.hc.dark li{background:#22252c;color:#d9dbdf}.hc.dark .kpi b{color:#fff}
+.hc.light{background:#fbf8f1;border:1px solid #ece4d3}.hc.light .tag,.hc.light p,.hc.light .kpi span{color:#6b6458}.hc.light li{background:#f1e9d8;color:#5d4a22}.hc.light .kpi b{color:#a9843f}
+@media(max-width:860px){.hs2{grid-template-columns:minmax(0,1fr)}}
+/* record */
+.record{background:#0f1115;color:#f4f3f0;position:relative;overflow:hidden}
+.record::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(195,164,107,.16),transparent 62%)}
+.record .lab{color:#9ea3aa}.record .lab::before{background:#f4f3f0}
+.record h2 .g{color:#6c7079}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,80px);position:relative}
+.stat{background:#171a20;border:1px solid #23262d;border-radius:20px;padding:28px 26px 26px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.stat .who2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c3a46b}
+.stat b{font-weight:200;font-size:clamp(46px,4.6vw,68px);letter-spacing:-.05em;line-height:1;margin-top:auto;font-variant-numeric:tabular-nums}
+.stat p{margin:0;color:#c9ccd1;font-size:15px}
+.stat small{color:#7b8089;font-size:12.5px;line-height:1.45;border-top:1px solid #262930;padding-top:12px}
+.record .note{margin-top:28px;color:#7b8089;font-size:13px;position:relative}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}.stat{min-height:0}}
+/* clients */
+.cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--ink)}
+.cl div{padding:26px 24px 0 0}.cl div+div{padding-left:24px;border-left:1px solid var(--line)}
+.cl b{display:block;font-weight:500;font-size:19px;letter-spacing:-.02em;margin-bottom:10px}
+.cl p{margin:0;color:var(--soft);font-size:15.5px}
+.cl em{display:block;font-style:normal;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:16px}
+@media(max-width:860px){.cl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cl div:nth-child(3){padding-left:0;border-left:0}.cl div{padding-bottom:26px}}
+@media(max-width:520px){.cl{grid-template-columns:minmax(0,1fr)}.cl div,.cl div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
+/* coverage */
+.cov{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.cov .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,2fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.cov .r b{font-weight:500;font-size:20px;letter-spacing:-.02em}
+.cov .r .h{font-size:14.5px}
+.cov .r p{margin:0;color:var(--soft);font-size:15.5px}
+.st{font-size:12.5px;border-radius:999px;padding:5px 12px;white-space:nowrap;border:1px solid var(--line);color:var(--soft);display:inline-flex;align-items:center;gap:8px}
+.st.on{background:#eef3ec;border-color:#d9e6d4;color:#3f6b3a}.st.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#4f8a48}
+@media(max-width:760px){.cov .r{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.cov .r .h{grid-column:1}.cov .r p{grid-column:1/-1}.cov .r .st{grid-row:1;grid-column:2}}
+/* modal */
+.md{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,17,21,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.md.open{display:flex}
+.md .box{background:var(--paper);border-radius:24px;width:min(620px,100%);max-height:calc(100svh - 40px);overflow:auto;padding:clamp(26px,4vw,44px);position:relative;box-shadow:0 60px 120px -40px rgba(0,0,0,.5);animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.md h3{margin:0 0 8px;font-weight:400;font-size:clamp(26px,3vw,34px);letter-spacing:-.03em}
+.md .sub{margin:0 0 26px;color:var(--soft);font-size:15px}
+.md .x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fg label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+.fg .full{grid-column:1/-1}
+.fg input,.fg select,.fg textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.fg textarea{min-height:110px;resize:vertical}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.md .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px}
+.md .foot small{color:var(--soft);font-size:12.5px;max-width:24em}
+@media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
+/* footer v2 */
+footer.big .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:64px 40px}
+footer.big h4{margin:0 0 14px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500}
+footer.big ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer.big a{text-decoration:none}footer.big a:hover{color:var(--ink)}
+footer.big .legal{border-top:1px solid var(--line);padding-block:22px 30px;font-size:12.5px;line-height:1.6;color:var(--grey)}
+footer.big .blurb{margin:16px 0 20px;max-width:24em}
+@media(max-width:860px){footer.big .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer.big .cols>div:first-child{grid-column:1/-1}}
+
+.hero h1{font-size:clamp(40px,5.4vw,82px);max-width:9em}
+.hero p{max-width:27em}
+@media(max-width:760px){
+ .hero{height:auto;min-height:0}
+ .hero canvas,.hero .still{top:64px;height:44svh}
+ .hero::before{top:calc(64px + 44svh - 90px)}
+ .hero .txt{position:relative;top:auto;bottom:auto;transform:none;padding:calc(64px + 44svh - 24px) 0 64px}
+ .hero h1{font-size:clamp(36px,10.4vw,48px);max-width:none}
+ .chip{margin-bottom:18px}
+ .trust{gap:10px 18px}
+}
+
+.hc .kpi{flex-wrap:wrap}.hc .kpi b{flex:none}
+.stat b{font-size:clamp(44px,4vw,60px)}
+.chip b{white-space:nowrap}
+@media(max-width:560px){.chip{font-size:12px;flex-wrap:wrap;row-gap:6px;border-radius:16px;padding:6px 12px 6px 6px}}
+
+/* gold pearls */
+.hero .roll{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+@media(max-width:760px){.hero .roll{top:64px;height:44svh}}
+.gp{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fffaf0 0,#f4dfab 12%,#d2ae6c 40%,#97733a 72%,#5b431d 100%);box-shadow:inset -2px -3px 6px rgba(70,45,10,.35);will-change:transform,opacity;opacity:0}
+.gs{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(40,32,20,.38),rgba(40,32,20,0));will-change:transform,opacity;opacity:0}
+.ap figure .bz{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ring{position:absolute;left:0;top:0;border-radius:50%;border:1.5px solid rgba(201,171,110,.85);opacity:0;will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -155,50 +278,85 @@ footer .brand .mk{width:20px;height:20px}
  <ul>
   <li><a href="#what">What we do</a></li>
   <li><a href="#houses">Houses</a></li>
-  <li><a href="#approach">Approach</a></li>
+  <li><a href="#record">Record</a></li>
+  <li><a href="#coverage">Coverage</a></li>
   <li><a href="#founder">Founder</a></li>
-  <li><a href="#contact">Contact</a></li>
+  <li><button class="btn sm" data-open>Send a matter</button></li>
  </ul>
 </div></nav>
 
 <header class="hero" id="top">
  <img class="still" src="img/river.jpg" alt="A river of liquid chrome flowing across a pearl surface and rising into an arch, with a single gold drop beside it.">
  <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="roll" id="roll" aria-hidden="true"><i class="gs"></i><i class="gp"></i></div>
  <div class="txt"><div class="wrap">
-  <h1 class="rv">Where capital is blocked, <span class="g">owed or missing.</span></h1>
-  <p class="rv d1">Nairion is a private holding in special situations and capital solutions, working in the United States and the United Kingdom.</p>
-  <div class="rule rv d2"><i></i>United States · United Kingdom</div>
+  <div class="chip rv"><b>Private holding</b>United States · United Kingdom · Australia · Canada</div>
+  <h1 class="rv">The money between <span class="g">companies and&nbsp;the&nbsp;state.</span></h1>
+  <p class="rv d1">Nairion holds two operating houses. One recovers what governments owe companies in insolvency. The other writes the answers that win the contracts governments award.</p>
+  <div class="ctas rv d2"><button class="btn" data-open>Send us a matter <span>→</span></button><a class="btn ghost" href="#houses">Our houses</a></div>
+  <div class="trust rv d2"><span>Reviewed in confidence</span><span>Everything in writing</span><span>Fees agreed in writing</span></div>
  </div></div>
  <div class="cue" aria-hidden="true"></div>
 </header>
 
 <main>
 <section class="what" id="what"><div class="wrap">
- <p class="lab rv">What we do</p>
- <h2 class="rv">We locate value stuck in a process, <span class="g">and the lawful way to release it.</span></h2>
+ <div class="head2">
+  <div><p class="lab rv">What we do</p>
+  <h2 class="rv">Two moments where public money <span class="g">gets&nbsp;stuck.</span></h2></div>
+  <p class="rv d1">Governments owe refunds that no one claims, and award contracts to the bid that reads best. Each of our houses works one of these moments, from the record.</p>
+ </div>
  <div class="three">
-  <div class="rv"><b>Blocked</b><p>Assets frozen inside a bankruptcy estate, waiting for someone to locate them, price them and bring them to the court.</p></div>
-  <div class="rv d1"><b>Owed</b><p>Refunds and claims that are due on paper but not yet paid, such as tariff duties collected and now refundable.</p></div>
-  <div class="rv d2"><b>Missing</b><p>The working capital a company needs to deliver a contract it has already won.</p></div>
+  <div class="rv"><b><small>ARCHE Strategic</small>Owed</b><p>Tariff refunds, duty drawback and other sums a government owes a company in bankruptcy. Located, priced in writing, then sold or recovered for the estate.</p><a href="https://archestrategicllc.com">archestrategicllc.com</a></div>
+  <div class="rv d1"><b><small>Masis V</small>Awarded</b><p>Public contracts are won on the written answer as much as on price. We write it to the buyer’s own marking scheme and score it before it goes in. In four countries.</p><a href="https://masisvltd.com">masisvltd.com</a></div>
+  <div class="rv d2"><b><small>Both houses</small>Proven</b><p>Every figure we act on, and every claim we write, is backed by a document a judge, a trustee or a contracting authority can read.</p><a href="#record">From the record</a></div>
  </div>
 </div></section>
 
 <section class="houses" id="houses"><div class="wrap">
- <p class="lab rv">The houses</p>
- <h2 class="rv">Two operating companies, <span class="g">one discipline.</span></h2>
- <div class="hs">
-  <a class="house rv" href="https://archestrategicllc.com">
-   <figure><img src="img/arche.jpg" alt="Two arches, one in polished chrome and one in clear glass, with a gold coin." loading="lazy"></figure>
-   <div class="meta"><h3>ARCHE Strategic</h3><span class="where">United States</span>
-    <p>Locates tariff refund claims held in bankruptcy estates, prices them, and closes a court-approved cash sale.</p>
-    <span class="go">archestrategicllc.com <span>→</span></span></div>
+ <div class="head2">
+  <div><p class="lab rv">The houses</p>
+  <h2 class="rv">Two operating companies, <span class="g">one discipline.</span></h2></div>
+  <p class="rv d1">Two companies, each with its own law, its own records and its own clients. One standard: the figure is read in a document before we act on it.</p>
+ </div>
+ <div class="hs2">
+  <a class="hc dark rv" href="https://archestrategicllc.com">
+   <figure data-coins="arche"><img src="img/arche.jpg" alt="Two arches, one in polished chrome and one in clear glass, with a gold coin." loading="lazy"></figure>
+   <div class="bd">
+    <div class="tag"><span>ARCHE Strategic LLC</span><span>United States</span></div>
+    <h3>What governments owe, recovered for the estate.</h3>
+    <p>For trustees, liquidating trusts and their counsel. ARCHE finds government refunds sitting in a bankruptcy file, prices them in writing and sells or recovers them, under the authority of the trustee or the court.</p>
+    <ul><li>IEEPA tariff refunds</li><li>Duty drawback</li><li>Protests and CIT actions</li><li>Cross-border estates</li></ul>
+    <div class="kpi"><b>$140B</b><span>IEEPA refunds certified, U.S. Court of International Trade, Dec 18, 2026</span></div>
+    <span class="go">archestrategicllc.com <i>→</i></span>
+   </div>
   </a>
-  <a class="house rv d1" href="https://masisvltd.com">
-   <figure><img src="img/masisv.jpg" alt="A contract under a glass block, sealed in gold wax, beside a stack of gold sovereigns." loading="lazy"></figure>
-   <div class="meta"><h3>Masis V</h3><span class="where">United Kingdom</span>
-    <p>Introduces companies that win public contracts to specialist lenders. It never lends; the lender pays the fee.</p>
-    <span class="go">masisvltd.com <span>→</span></span></div>
+  <a class="hc light rv d1" href="https://masisvltd.com">
+   <figure data-coins="masis"><img src="img/masisv.jpg" alt="A contract under a glass block, sealed in gold wax, beside a stack of gold sovereigns." loading="lazy"></figure>
+   <div class="bd">
+    <div class="tag"><span>Masis V Ltd</span><span>UK · US · AU · CA</span></div>
+    <h3>We write the answers that win public contracts.</h3>
+    <p>For companies that bid for public work. Masis V writes to the buyer’s own marking scheme, scores every answer before submission, and never contacts the buyer.</p>
+    <ul><li>United Kingdom</li><li>United States</li><li>Australia</li><li>Canada, English or French</li></ul>
+    <div class="kpi"><b>8th</b><span>Where the cheapest of 10 bids finished at Southwark Council. Quality decided the award.</span></div>
+    <span class="go">masisvltd.com <i>→</i></span>
+   </div>
   </a>
+ </div>
+</div></section>
+
+<section class="record" id="record"><div class="wrap">
+ <div class="head2">
+  <div><p class="lab rv">From the record</p>
+  <h2 class="rv">Four figures, <span class="g">each with&nbsp;its&nbsp;source.</span></h2></div>
+  <p class="rv d1" style="color:#9ea3aa">We only take a matter when its value can be read in a document: a court order, a schedule, an award notice, a scoring report.</p>
+ </div>
+ <div class="grid4">
+  <div class="stat rv"><span class="who2">Owed · United States</span><b>$140B</b><p>IEEPA tariff refunds certified, approximately.</p><small>U.S. Court of International Trade, order of Dec 18, 2026, citing CBP</small></div>
+  <div class="stat rv d1"><span class="who2">Owed · United States</span><b>330,000</b><p>Importers that paid IEEPA duties.</p><small>U.S. Court of International Trade, Oct 8, 2026</small></div>
+  <div class="stat rv d2"><span class="who2">Sold · United States</span><b>77.53%</b><p>Price paid for a $9.33M refund claim, sold by a bankruptcy estate.</p><small>In re American Signature, Bankr. D. Del., No. 25-12105, Doc. 838. Public precedent, not an ARCHE transaction</small></div>
+  
+  <div class="stat rv d2"><span class="who2">Written · United Kingdom</span><b>8th</b><p>Where the cheapest of 10 bids finished. Quality decided the award.</p><small>London Borough of Southwark, Gateway 2 award report, Dec 21, 2020. Not a Masis V bid</small></div>
  </div>
 </div></section>
 
@@ -207,12 +365,39 @@ footer .brand .mk{width:20px;height:20px}
   <p class="lab rv">Approach</p>
   <h2 class="rv">Quiet work, <span class="g">read from the record.</span></h2>
   <ol>
-   <li class="rv"><b>The figure comes first</b><span>We take a matter only when its value can be read in a document: a schedule, a docket, an award.</span></li>
-   <li class="rv d1"><b>Paid by the capital side</b><span>Our fee comes from the buyer or the lender. The company or the estate pays nothing up front.</span></li>
-   <li class="rv d2"><b>Built for review</b><span>Every process is made to pass a judge, a trustee or a credit committee.</span></li>
+   <li class="rv"><b>The figure comes first</b><span>A matter starts with a number read in a document, never with a promise.</span></li>
+   <li class="rv d1"><b>Everything in writing</b><span>One counterpart, written reviews and written offers. A trustee, a board or a credit committee can follow every step.</span></li>
+   <li class="rv d2"><b>Fees agreed in writing</b><span>Estates pay nothing up front; ARCHE is paid at closing. Bidders pay a fee set by country, agreed before we start.</span></li>
+   <li class="rv d2"><b>Built for review</b><span>Every process is made to pass a judge, a trustee, a contracting authority or a lender.</span></li>
   </ol>
  </div>
- <figure class="rv d1"><img src="img/growth.jpg" alt="Five chrome arches rising in height, a gold pearl resting on the tallest." loading="lazy"><canvas id="gl3" aria-hidden="true"></canvas></figure>
+ <figure class="rv d1"><img src="img/growth.jpg" alt="Five chrome arches rising in height, a gold pearl bouncing from the tallest down to the smallest." loading="lazy"><canvas id="gl3" aria-hidden="true"></canvas><div class="bz" id="bz" aria-hidden="true"><i class="ring"></i><i class="gs"></i><i class="gp"></i></div></figure>
+</div></section>
+
+<section id="clients" style="padding-top:0"><div class="wrap">
+ <p class="lab rv">Who we work with</p>
+ <h2 class="rv">The people who sign, <span class="g">and the people who buy.</span></h2>
+ <div class="cl">
+  <div class="rv"><b>Trustees and fiduciaries</b><p>Chapter 7 and 11 trustees, plan administrators, liquidating trusts, foreign office-holders.</p><em>ARCHE</em></div>
+  <div class="rv d1"><b>Counsel and committees</b><p>Debtor’s counsel, creditors’ committees and secured lenders who need the claim valued.</p><em>ARCHE</em></div>
+  <div class="rv d2"><b>Companies that bid</b><p>Firms answering public tenders in the UK, the US, Australia and Canada, that want the written answer to win.</p><em>Masis V</em></div>
+  <div class="rv d2"><b>Capital partners</b><p>Funds that buy government refund claims from estates, under court or trust authority.</p><em>ARCHE</em></div>
+ </div>
+</div></section>
+
+<section id="coverage" style="padding-top:0"><div class="wrap">
+ <div class="head2">
+  <div><p class="lab rv">Coverage</p>
+  <h2 class="rv">Where we work <span class="g">today.</span></h2></div>
+  <p class="rv d1">We open a jurisdiction once we have read its law, reached its records and confirmed a path to the result.</p>
+ </div>
+ <div class="cov">
+  <div class="r rv"><b>United States</b><span class="h">ARCHE · Masis V</span><p>Refunds, drawback, protests and CIT actions held by bankruptcy estates. Bid writing for federal, state and local solicitations.</p><span class="st on">Open</span></div>
+  <div class="r rv"><b>United Kingdom</b><span class="h">Masis V</span><p>Quality answers, social value and mobilisation for Find a Tender and Contracts Finder notices.</p><span class="st on">Open</span></div>
+  <div class="r rv"><b>Australia</b><span class="h">Masis V</span><p>Responses to the evaluation criteria on AusTender, buy.nsw and VendorPanel.</p><span class="st on">Open</span></div>
+  <div class="r rv"><b>Canada</b><span class="h">Masis V · ARCHE</span><p>Technical bids in English or French on CanadaBuys and SEAO. Remissions of the 2025 surtaxes, under review at ARCHE.</p><span class="st on">Open</span></div>
+  <div class="r rv"><b>Foreign estates</b><span class="h">ARCHE</span><p>US refunds held by companies in insolvency abroad.</p><span class="st on">Open</span></div>
+ </div>
 </div></section>
 
 <section id="founder" style="padding-top:0"><div class="wrap fd">
@@ -220,7 +405,7 @@ footer .brand .mk{width:20px;height:20px}
  <div>
   <p class="lab rv">Founder</p>
   <h2 class="rv">One principal, <span class="g">answerable for every file.</span></h2>
-  <p class="rv d1">Sevan Louis founded ARCHE Strategic and Masis V and runs Nairion directly. Trustees, counsel, lenders and capital partners deal with him, not with a desk.</p>
+  <p class="rv d1">Sevan Louis founded ARCHE Strategic and Masis V and leads both. Trustees, counsel, bidders and capital partners know who answers for their file.</p>
   <div class="who rv d2"><b>Sevan Louis, Founder &amp; Principal</b><a href="https://www.linkedin.com/in/sevan-louis/">LinkedIn →</a></div>
  </div>
 </div></section>
@@ -231,31 +416,67 @@ footer .brand .mk{width:20px;height:20px}
  <div class="wrap">
   <p class="lab rv">Contact</p>
   <h2 class="rv">Send us the file. <span class="g">Every matter is reviewed in confidence.</span></h2>
-  <a class="mail rv d1" href="mailto:contact@nairion.com"><i></i>contact@nairion.com</a>
+  <div class="ctas rv d1" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:44px;align-items:center"><button class="btn" data-open>Send a matter <span>→</span></button><a class="mail" style="margin:0" href="mailto:contact@nairion.com"><i></i>contact@nairion.com</a></div>
   <div class="team rv d2">
    <div><b>Sevan Louis</b><span>Founder &amp; Principal</span><a href="mailto:sevan@nairion.com">sevan@nairion.com</a></div>
-   <div><b>Mike Harrington</b><span>Relationships</span><a href="mailto:mike@nairion.com">mike@nairion.com</a></div>
+   <div><b>Mike Harrington</b><span>Head of Relationships</span><a href="mailto:mike@nairion.com">mike@nairion.com</a></div>
    <div><b>Daniel Whitaker</b><span>Chief Technology Officer</span><a href="mailto:tech@nairion.com">tech@nairion.com</a></div>
   </div>
  </div>
 </section>
 
-<footer><div class="wrap">
- <a class="brand" href="#top"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11a6 6 0 0 1 12 0v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20.6" cy="20.4" r="2" fill="#c3a46b"/></svg>Nairion</a>
- <span>Special situations and capital solutions · United States · United Kingdom</span>
- <span>© 2026 Nairion</span>
+<footer class="big"><div class="wrap">
+ <div class="cols">
+  <div><a class="brand" href="#top"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11a6 6 0 0 1 12 0v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20.6" cy="20.4" r="2" fill="#c3a46b"/></svg>Nairion</a>
+   <p class="blurb">The money between companies and the state. United States, United Kingdom, Australia, Canada.</p>
+   <button class="btn sm" data-open>Send a matter</button></div>
+  <div><h4>Houses</h4><ul><li><a href="https://archestrategicllc.com">ARCHE Strategic</a></li><li><a href="https://masisvltd.com">Masis V</a></li></ul></div>
+  <div><h4>Nairion</h4><ul><li><a href="#what">What we do</a></li><li><a href="#record">From the record</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#founder">Founder</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:contact@nairion.com">contact@nairion.com</a></li><li><a href="mailto:sevan@nairion.com">sevan@nairion.com</a></li><li><a href="https://www.linkedin.com/company/nairion/">LinkedIn</a></li></ul></div>
+ </div>
+ <div class="legal">Nairion is the private holding name under which ARCHE Strategic LLC, a Wyoming limited liability company (30 N Gould St, Ste R, Sheridan, WY 82801, United States), and Masis V Ltd, registered in England and Wales, company no. 17520754 (71-75 Shelton Street, Covent Garden, London WC2H 9JQ), are held. Nairion is not itself an incorporated entity. Nairion and its houses do not lend, do not act as a law firm and do not give legal or investment advice. ARCHE is not a licensed customs broker; customs filings are made by the importer of record or a licensed broker. Figures quoted come from public records cited beside them. © 2026 Nairion.</div>
 </div></footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
+ <div class="box">
+  <button class="x" type="button" aria-label="Close" data-close>×</button>
+  <h3 id="mdt">Send a matter</h3>
+  <p class="sub">Tell us what you hold or what you are bidding for. We reply in writing, in confidence.</p>
+  <form id="mf" class="fg">
+   <label>Full name<input name="name" required autocomplete="name"></label>
+   <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+   <label>You are<select name="role"><option>Trustee or fiduciary</option><option>Counsel or committee</option><option>Company bidding for public work</option><option>Fund or claim buyer</option><option>Other</option></select></label>
+   <label>Matter<select name="matter"><option>Refund or claim owed by a government</option><option>Public tender response</option><option>Partnership</option></select></label>
+   <label class="full">Case name, tender or company<input name="ref" placeholder="e.g. In re Company, No. 25-10000, or a tender reference"></label>
+   <label class="full">What we should know<textarea name="msg"></textarea></label>
+  </form>
+  <div class="foot"><small>Your message opens in your email app, addressed to contact@nairion.com. Please do not send sealed or privileged material at this stage.</small><button class="btn" type="submit" form="mf">Send <span>→</span></button></div>
+ </div>
+</div>
 
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 
+
+/* matter form */
+const md=document.getElementById('md'), mf=document.getElementById('mf');
+const openM=e=>{ if(e) e.preventDefault(); md.classList.add('open'); document.body.style.overflow='hidden'; setTimeout(()=>mf.querySelector('input').focus(),60); };
+const closeM=()=>{ md.classList.remove('open'); document.body.style.overflow=''; };
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',openM));
+md.addEventListener('click',e=>{ if(e.target===md||e.target.closest('[data-close]')) closeM(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
+mf.addEventListener('submit',e=>{ e.preventDefault(); const f=new FormData(mf);
+ const sub=`${f.get('matter')} · ${f.get('ref')||f.get('name')}`;
+ const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nRole: ${f.get('role')}\nMatter: ${f.get('matter')}\nReference: ${f.get('ref')}\n\n${f.get('msg')}`;
+ location.href=`mailto:contact@nairion.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; });
+
 /* nav background after the hero */
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('on', scrollY > 24);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
-const heroEl=document.querySelector('.hero'), layer=[document.getElementById('gl'),document.querySelector('.hero .still')], heroTxt=document.querySelector('.hero .txt .wrap');
+const heroEl=document.querySelector('.hero'), layer=[document.getElementById('gl'),document.querySelector('.hero .still'),document.getElementById('roll')], heroTxt=document.querySelector('.hero .txt .wrap');
 const drift=()=>{ if(reduce) return; const k=Math.min(1,scrollY/innerHeight); layer.forEach(el=>el.style.transform=`scale(${1+k*.08}) translateY(${k*-4}%)`); heroTxt.style.transform=`translateY(${k*-60}px)`; heroTxt.style.opacity=Math.max(0,1-k*1.4); };
 addEventListener('scroll',drift,{passive:true}); addEventListener('load',drift); drift();
 
@@ -318,6 +539,7 @@ function liquid(id,src,axf,idle){
   cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx2=(e.clientX-r.left)/r.width;ty2=(e.clientY-r.top)/r.height;mrT=1;});
   cv.parentElement.addEventListener('pointerleave',()=>{mrT=0;});
   let vis=true; new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(cv);
+  cv._poke=(x,y)=>{tx2=mx=x;ty2=my=y;mr=1;mrT=0;};
   const t0=performance.now();
   const loop=now=>{
    if(vis){
@@ -332,7 +554,112 @@ function liquid(id,src,axf,idle){
  };
 }
 liquid('gl','img/river.jpg',()=>innerWidth<760?.82:.72,false);
-liquid('gl3','img/growth.jpg',()=>.5,matchMedia('(hover: none)').matches);
+liquid('gl3','img/growth.jpg',()=>.5,false);
+
+
+/* cover mapping: image pixel -> box pixel (same as object-fit:cover with object-position ax ay) */
+const cover=(bw,bh,iw,ih,ax,ay)=>{const k=Math.max(bw/iw,bh/ih);return {k,ox:(bw-iw*k)*ax,oy:(bh-ih*k)*ay};};
+const put=(el,x,y,d,o,sx=1,sy=1)=>{el.style.width=el.style.height=d+'px';el.style.transform=`translate(${x-d/2}px,${y-d/2}px) scale(${sx},${sy})`;el.style.opacity=o;};
+
+/* arches: the pearl drops onto the tallest arch, then hops down, arch by arch, and comes back */
+(()=>{
+ const box=document.getElementById('bz'); if(!box) return;
+ const fig=box.parentElement, cv=document.getElementById('gl3'), [ring,sh,pe]=box.querySelectorAll('i');
+ const IW=1300,IH=1613,R=56, TOPS=[[956,430],[816,574],[676,714],[516,864],[352,1012]], FLOOR=1336;
+ const P=TOPS.map(([x,y])=>[x,y-R]);
+ const seg=[]; // [t0,dur,kind,a,b,h]
+ let T=0; const add=(d,k,a,b,h)=>{seg.push([T,d,k,a,b,h]);T+=d;};
+ add(820,'drop',[P[0][0],P[0][1]-520],P[0],0);
+ add(260,'hop',P[0],P[0],34);
+ add(700,'rest',P[0],P[0],0);
+ for(let i=1;i<5;i++) add(560,'hop',P[i-1],P[i],110);
+ add(640,'hop',P[4],[150,FLOOR-R],120);
+ add(520,'out',[150,FLOOR-R],[-90,FLOOR-R],0);
+ add(250,'gap',[0,0],[0,0],0);
+ const LOOP=T;
+ let vis=false; new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(fig);
+ let last=-1, ringT=-1e9, ringAt=[0,0], t0=performance.now();
+ const frame=now=>{
+  requestAnimationFrame(frame); if(!vis||document.hidden){t0+=16;return;}
+  const bw=fig.clientWidth,bh=fig.clientHeight,c=cover(bw,bh,IW,IH,.5,.5);
+  const X=x=>c.ox+x*c.k, Y=y=>c.oy+y*c.k, d=2*R*c.k;
+  const t=(now-t0)%LOOP; let si=seg.findIndex(q=>t>=q[0]&&t<q[0]+q[1]); if(si<0) si=seg.length-1;
+  const [s0,du,k,a,b,h]=seg[si], u=Math.min(1,(t-s0)/du);
+  let x=a[0],y=a[1],o=1,sx=1,sy=1;
+  if(k==='drop'){const e=u*u;x=a[0];y=a[1]+(b[1]-a[1])*e;o=Math.min(1,u*3);}
+  else if(k==='hop'){x=a[0]+(b[0]-a[0])*u;y=a[1]+(b[1]-a[1])*u-h*4*u*(1-u);}
+  else if(k==='rest'){x=a[0];y=a[1];}
+  else if(k==='out'){x=a[0]+(b[0]-a[0])*u;y=a[1];o=1-u;}
+  else {o=0;}
+  if(si!==last){ // landing at the end of the previous segment
+   const p=seg[last]; if(p&&(p[2]==='drop'||p[2]==='hop')){ringT=now;ringAt=p[4];if(cv&&cv._poke) cv._poke(X(p[4][0])/bw,Y(p[4][1]+R)/bh);}
+   last=si;
+  }
+  const since=now-ringT; if(since<140){const q=since/140;sx=1+.12*Math.sin(q*Math.PI);sy=1-.14*Math.sin(q*Math.PI);}
+  put(pe,X(x),Y(y)+(1-sy)*d/2,d,o,sx,sy);
+  const ground=k==='out'||(k==='hop'&&si===seg.length-3)?FLOOR:null;
+  put(sh,X(x),Y((ground?FLOOR:y+R))+2,d*1.3,o*.55,1,.28);
+  if(since<700){const q=since/700;put(ring,X(ringAt[0]),Y(ringAt[1]+R*.9),d*(.6+q*1.6),(1-q)*.9,1,.32);} else ring.style.opacity=0;
+ };
+ if(reduce){const bw=fig.clientWidth,bh=fig.clientHeight,c=cover(bw,bh,IW,IH,.5,.5);put(pe,c.ox+P[0][0]*c.k,c.oy+P[0][1]*c.k,2*R*c.k,1);}
+ else requestAnimationFrame(frame);
+})();
+
+/* river: a gold pearl pops in at the arch, rolls the whole river and leaves the screen, then again */
+(()=>{
+ const box=document.getElementById('roll'); if(!box) return;
+ const [sh,pe]=box.querySelectorAll('i'), IW=2400,IH=1018;
+ const RAW=[[2072,130],[2018,152],[1984,212],[1964,292],[1934,370],[1878,424],[1778,462],[1650,490],[1542,526],[1494,578],[1524,640],[1644,690],[1800,735],[1924,786],[1948,828],[1882,872],[1702,922],[1502,976],[1290,1040]];
+ const cr=(p0,p1,p2,p3,t)=>{const t2=t*t,t3=t2*t;return [0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3));};
+ const S=[]; for(let i=0;i<RAW.length-1;i++){const p0=RAW[Math.max(0,i-1)],p1=RAW[i],p2=RAW[i+1],p3=RAW[Math.min(RAW.length-1,i+2)];for(let j=0;j<20;j++)S.push(cr(p0,p1,p2,p3,j/20));} S.push(RAW[RAW.length-1]);
+ const L=[0]; for(let i=1;i<S.length;i++) L.push(L[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));
+ const TOT=L[L.length-1], at=d=>{let i=L.findIndex(v=>v>=d);if(i<=0)return S[0];const q=(d-L[i-1])/(L[i]-L[i-1]);return [S[i-1][0]+(S[i][0]-S[i-1][0])*q,S[i-1][1]+(S[i][1]-S[i-1][1])*q];};
+ const DUR=7600,POP=420,GAP=900, hero=document.querySelector('.hero');
+ let vis=true; new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(hero);
+ let t0=performance.now();
+ const frame=now=>{
+  requestAnimationFrame(frame); if(!vis||document.hidden){t0+=16;return;}
+  const bw=box.clientWidth,bh=box.clientHeight,c=cover(bw,bh,IW,IH,innerWidth<760?.82:.72,.5);
+  const t=(now-t0)%(DUR+GAP); if(t>DUR){pe.style.opacity=sh.style.opacity=0;return;}
+  const u=t/DUR, e=u<.12?(u/.12)*(u/.12)*.12/2*2:u, dist=Math.min(1,.04+.96*Math.pow(u,1.35))*TOT;
+  const p=at(dist), prog=dist/TOT, r=(11+prog*30)*c.k*2.2;
+  const sc=t<POP?Math.sin((t/POP)*Math.PI/2)*1.18-(t/POP>.8?(t/POP-.8)*.9:0):1;
+  const x=c.ox+p[0]*c.k, y=c.oy+p[1]*c.k-r*.42;
+  put(pe,x,y,r,1,sc,sc); put(sh,x+r*.15,y+r*.46,r*1.2,.45,sc,sc*.3);
+ };
+ if(!reduce) requestAnimationFrame(frame);
+})();
+
+
+/* houses: gold coins drop one after another and stack, tick by tick, then the stack clears and it starts again */
+document.querySelectorAll('figure[data-coins]').forEach(fig=>{
+ const IW=1400,IH=1045, cfg=fig.dataset.coins==='arche'
+  ?{x:1118,y:812,w:118,ratio:.36,t:11,n:5,drop:430,dx:-6}
+  :{x:998,y:642,w:98,ratio:.6,t:9,n:4,drop:330,dx:4};
+ const box=document.createElement('div');box.className='cs';box.setAttribute('aria-hidden','true');fig.appendChild(box);
+ const coins=[...Array(cfg.n)].map(()=>{const c=document.createElement('i');c.className='cn f';box.appendChild(c);return c;});
+ const STEP=520,FALL=440,HOLD=1300,FADE=500, LOOP=cfg.n*STEP+HOLD+FADE+300;
+ let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(fig);
+ const t0=performance.now();
+ const frame=now=>{
+  requestAnimationFrame(frame); if(!vis||document.hidden) return;
+  const bw=fig.clientWidth,bh=fig.clientHeight,k=Math.max(bw/IW,bh/IH),ox=(bw-IW*k)/2,oy=(bh-IH*k)/2;
+  const t=(now-t0)%LOOP, fade=t>cfg.n*STEP+HOLD?Math.max(0,1-(t-cfg.n*STEP-HOLD)/FADE):1;
+  coins.forEach((c,i)=>{
+   const w=cfg.w*k,h=w*cfg.ratio,th=cfg.t*k, restY=cfg.y-(i+1)*cfg.t, st=i*STEP, u=(t-st)/FALL;
+   if(t<st){c.style.opacity=0;return;}
+   let y,sq=1;
+   if(u<1){y=restY-cfg.drop*(1-u*u);}
+   else{const b=(t-st-FALL)/220; y=restY-(b<1?14*Math.sin(b*Math.PI)*(1-b):0); if(b<.25) sq=1-.08*Math.sin(b/.25*Math.PI);}
+   const x=cfg.x+(u<1?cfg.dx*(1-u):0);
+   c.style.width=w+'px';c.style.height=h+'px';
+   c.style.boxShadow=`0 ${th}px 0 #8c682c, 0 ${th+1}px 0 rgba(70,48,14,.55), 0 ${th+6}px ${8*k*4}px rgba(40,30,15,.18), inset 0 0 0 ${Math.max(1,1.2*k*2)}px rgba(120,86,30,.35)`;
+   c.style.transform=`translate(${ox+x*k-w/2}px,${oy+y*k-h/2}px) scale(1,${sq})`;
+   c.style.opacity=Math.min(1,(t-st)/90)*fade;
+  });
+ };
+ if(!reduce) requestAnimationFrame(frame);
+});
 
 /* contact band: slow liquid metal surface in the dark */
 const FS2 = `precision highp float;varying vec2 v;uniform vec2 res;uniform float t;${NOISE}
