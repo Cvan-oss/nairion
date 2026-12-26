@@ -54,6 +54,7 @@ footer .wrap{max-width:none}footer{position:relative;border-top:0;background:lin
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @keyframes li{from{transform:translateY(108%)}}
 @media(max-width:860px){.L{grid-template-columns:minmax(0,1fr)}.ph{position:relative;height:auto;aspect-ratio:1/1.12}.ph figure{-webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%)}.cap{bottom:-6px;padding:11px 18px 11px 15px;border-radius:16px}.cap b{font-size:16px}.cap span{font-size:13px}.T{padding-top:38px}.orb{width:120vw;height:120vw;top:70vw;right:-60vw}
-.fc{grid-template-columns:92px minmax(0,1fr) 34px;gap:15px;padding:10px 14px 10px 10px}.im{height:92px}.tt b{font-size:19px}.tt small{font-size:14.5px}.ar{width:34px;height:34px}.b{text-align:center;padding:16px 20px;font-size:16px;white-space:nowrap}.sg{font-size:18vw}.cl{padding:28px 22px}}
+.fc{grid-template-columns:92px minmax(0,1fr) 34px;gap:15px;padding:10px 14px 10px 10px}.im{height:92px}.tt b{font-size:19px}.tt small{font-size:14.5px}.ar{width:34px;height:34px}.b{text-align:center;padding:16px 20px;font-size:16px}.sg{font-size:18vw}.cl{padding:28px 22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none;filter:none}.js .sg{-webkit-mask:none;mask:none}.sh{display:none}}
 .ld,.tx,.tt small{text-wrap:pretty}
+@media(max-width:374px){.T h1{font-size:10.4vw}.fc{grid-template-columns:72px minmax(0,1fr) 30px;gap:13px}.fc .im{height:72px}.fc .ar{width:30px;height:30px}.fc .tt b{font-size:17px}}
