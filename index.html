@@ -91,6 +91,7 @@ h2{font-weight:400;font-size:clamp(32px,4.3vw,60px);line-height:1.04;letter-spac
 .fd figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02)}
 .fd h2{font-size:clamp(30px,3.6vw,50px)}
 .fd p{color:var(--soft);max-width:30em;margin:24px 0 0}
+.fd .lab{margin:0 0 22px}
 .fd .who{margin-top:40px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);padding-top:18px;flex-wrap:wrap}
 .fd .who b{font-weight:500;font-size:20px;letter-spacing:-.02em}
 .fd .who a{font-size:15px;color:var(--soft)}
@@ -101,7 +102,7 @@ h2{font-weight:400;font-size:clamp(32px,4.3vw,60px);line-height:1.04;letter-spac
 .ct canvas{position:absolute;inset:0;width:100%;height:100%}
 .ct::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 42%,rgba(244,243,240,.85) 60%,rgba(244,243,240,0) 88%)}
 .ct .wrap{position:relative;z-index:2}
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px;max-width:760px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:64px;max-width:560px}
 .team div{border-top:1px solid rgba(21,23,28,.18);padding-top:16px;display:flex;flex-direction:column;gap:3px;font-size:15px}
 .team b{font-weight:500;letter-spacing:-.01em}
 .team span{color:var(--soft)}
@@ -197,13 +198,11 @@ nav ul{align-items:center}
 @media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}.stat{min-height:0}}
 /* coverage */
 .cov{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
-.cov .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,2fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.cov .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,2.2fr);gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
 .cov .r b{font-weight:500;font-size:20px;letter-spacing:-.02em}
 .cov .r .h{font-size:14.5px}
 .cov .r p{margin:0;color:var(--soft);font-size:15.5px}
-.st{font-size:12.5px;border-radius:999px;padding:5px 12px;white-space:nowrap;border:1px solid var(--line);color:var(--soft);display:inline-flex;align-items:center;gap:8px}
-.st.on{background:#eef3ec;border-color:#d9e6d4;color:#3f6b3a}.st.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#4f8a48}
-@media(max-width:760px){.cov .r{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.cov .r .h{grid-column:1}.cov .r p{grid-column:1/-1}.cov .r .st{grid-row:1;grid-column:2}}
+@media(max-width:760px){.cov .r{grid-template-columns:minmax(0,1fr);gap:6px}}
 /* modal */
 .md{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,17,21,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .md.open{display:flex}
@@ -277,8 +276,8 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
  <ul>
   <li><a href="#what">Start here</a></li>
   <li><a href="#houses">The firms</a></li>
-  <li><a href="#record">Record</a></li>
-  <li><a href="#coverage">Coverage</a></li>
+  <li><a href="#record">Public record</a></li>
+  <li><a href="#approach">How we work</a></li>
   <li><a href="#founder">Founder</a></li>
   <li><button class="btn sm" data-open>Write to us</button></li>
  </ul>
@@ -292,7 +291,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
   <div class="chip rv"><b>Private group</b>Three specialist firms</div>
   <h1 class="rv"><span>Money owed.</span> <span class="g">Contracts to&nbsp;win.</span> <span>Projects to&nbsp;build.</span></h1>
   <p class="rv d1">Nairion is a private group of specialist firms. One recovers refunds. One writes bids. One connects projects with the companies that deliver them.</p>
-  <div class="ctas rv d2"><a class="btn" href="#what">Find your firm <span>→</span></a><button class="btn ghost" data-open>Write to us</button></div>
+  <div class="ctas rv d2"><a class="btn" href="#what">Find your firm <span>→</span></a><a class="btn ghost" href="#approach">How we work</a></div>
   <div class="trust rv d2"><span>Reviewed in confidence</span><span>Everything in writing</span><span>Fees agreed before we start</span></div>
  </div></div>
  <div class="cue" aria-hidden="true"></div>
@@ -303,10 +302,10 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
  <div class="head2">
   <div><p class="lab rv">Start here</p>
   <h2 class="rv">What brings <span class="g">you&nbsp;here?</span></h2></div>
-  <p class="rv d1">Pick your situation. Your message goes straight to the firm that handles it.</p>
+  <p class="rv d1">Pick your situation. Your message goes to the firm that handles it.</p>
  </div>
  <div class="pick">
-  <button class="rv" data-open="arche"><small>ARCHE Strategic</small><b>The US government owes us a refund.</b><span>For trustees, liquidating trusts and counsel holding the claim of an insolvent company, and for funds that buy those claims.</span><em>Send the claim <i>→</i></em></button>
+  <button class="rv" data-open="arche"><small>ARCHE Strategic</small><b>The US government owes us a refund.</b><span>For trustees and liquidating trusts holding an insolvent company’s claim, their counsel, and funds that buy such claims.</span><em>Send the claim <i>→</i></em></button>
   <button class="rv d1" data-open="masis"><small>Masis V</small><b>We are bidding for a public contract.</b><span>For companies that want to win on the written answer, not only on price.</span><em>Send the tender <i>→</i></em></button>
   <button class="rv d2" data-open="nisibis"><small>Nisibis Partners</small><b>We have a project, or the expertise to deliver one.</b><span>For owners with a hotel, a dealership, a clinic or a plant to equip, and for the specialists who deliver it.</span><em>Tell us about it <i>→</i></em></button>
  </div>
@@ -324,7 +323,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
    <div class="bd">
     <div class="tag"><span>ARCHE Strategic LLC</span><span>United States</span></div>
     <h3>What the US government owes, recovered for the estate.</h3>
-    <p>For trustees, liquidating trusts and their counsel. ARCHE finds US government refunds sitting in a bankruptcy file, prices them in writing and sells or recovers them, under the authority of the trustee or the court.</p>
+    <p>For trustees, liquidating trusts and their counsel. ARCHE finds US government refunds sitting in a bankruptcy case, prices them in writing and sells or recovers them, under the authority of the trustee or the court.</p>
     <ul><li>IEEPA tariff refunds</li><li>Duty drawback</li><li>Protests and CIT actions</li><li>Foreign estates</li></ul>
     <div class="kpi"><b>$140B</b><span>IEEPA refunds certified, approximately. U.S. Court of International Trade, Dec 18, 2026</span></div>
     <span class="go">archestrategicllc.com <i>→</i></span>
@@ -334,7 +333,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
    <figure data-coins="masis"><img src="img/masisv.jpg" width="1400" height="1045" alt="A contract under a glass block, sealed in gold wax, beside a stack of gold sovereigns." loading="lazy"></figure>
    <div class="bd">
     <div class="tag"><span>Masis V Ltd</span><span>UK · US · AU · CA</span></div>
-    <h3>We write the answers that win public contracts.</h3>
+    <h3>We write the answers public buyers score.</h3>
     <p>For companies that bid for public work. Masis V writes to the buyer’s own marking scheme, scores every answer before submission, and never contacts the buyer.</p>
     <ul><li>United Kingdom</li><li>United States</li><li>Australia</li><li>Canada, English or French</li></ul>
     <div class="kpi"><b>8th</b><span>Where the cheapest of 10 bids finished at Southwark Council in 2020. Quality decided the award. Not a Masis V bid.</span></div>
@@ -348,7 +347,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
     <h3>On one side, the project. On the other, the expertise.</h3>
     <p>We connect the two. Project owners meet a company that has the expertise. Specialists meet a client who has the budget.</p>
     <ul><li>Hotels</li><li>Dealerships and fleets</li><li>Energy</li><li>Healthcare</li><li>Industry</li><li>Protection</li></ul>
-    <div class="kpi"><b>$0</b><span>What a project owner pays us. Our fee comes from the specialist that wins the contract.</span></div>
+    <div class="kpi"><b>One fee</b><span>Paid by the specialist that wins the contract. Both sides know it from the start.</span></div>
     <span class="go">nisibispartners.com <i>→</i></span>
    </div>
   </a>
@@ -357,7 +356,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
 
 <section class="record" id="record"><div class="wrap">
  <div class="head2">
-  <div><p class="lab rv">From the record</p>
+  <div><p class="lab rv">From the public record</p>
   <h2 class="rv">Four figures, <span class="g">each with&nbsp;its&nbsp;source.</span></h2></div>
   <p class="rv d1" style="color:#9ea3aa">Public documents anyone can check: a court order, a docket, an award report.</p>
  </div>
@@ -372,13 +371,13 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
 
 <section id="approach"><div class="wrap ap">
  <div>
-  <p class="lab rv">Approach</p>
-  <h2 class="rv">Quiet work, <span class="g">read from the record.</span></h2>
+  <p class="lab rv">How we work</p>
+  <h2 class="rv">Four commitments, <span class="g">on every&nbsp;matter.</span></h2>
   <ol>
-   <li class="rv"><b>The figure comes first</b><span>A file starts with a number read in a document, never with a promise.</span></li>
-   <li class="rv d1"><b>Everything in writing</b><span>One counterpart, written reviews and written offers. A trustee, a board or a project owner can follow every step.</span></li>
-   <li class="rv d2"><b>Fees agreed in writing</b><span>Estates pay nothing up front. Bidders know the fee before we start. Project owners pay nothing; the specialist that wins the contract pays our fee.</span></li>
-   <li class="rv d2"><b>Built for review</b><span>Every process is made to stand up to a judge, a trustee or a contracting authority.</span></li>
+   <li class="rv"><b>Terms first</b><span>Our role, our fee and who pays it are in writing before the work begins.</span></li>
+   <li class="rv d1"><b>Confidential</b><span>Your documents stay with the firm handling the matter. No counterparty sees them without your agreement.</span></li>
+   <li class="rv d2"><b>Sourced</b><span>Every figure we give you comes with its document and its date.</span></li>
+   <li class="rv d2"><b>A clear answer</b><span>If a matter is not for us, we say so in writing.</span></li>
   </ol>
  </div>
  <figure class="rv d1"><img src="img/growth.jpg" width="1300" height="1613" alt="Five chrome arches rising in height, a gold pearl bouncing from the tallest down to the smallest." loading="lazy"><canvas id="gl3" aria-hidden="true"></canvas><div class="bz" id="bz" aria-hidden="true"><i class="ring"></i><i class="gs"></i><i class="gp"></i></div></figure>
@@ -391,12 +390,12 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
   <p class="rv d1">We enter a market once we have read its rules, reached its records and confirmed a path to the result.</p>
  </div>
  <div class="cov">
-  <div class="r rv"><b>United States</b><span class="h">ARCHE · Masis V</span><p>Refunds, drawback, protests and CIT actions held by bankruptcy estates. Bid writing for federal, state and local solicitations.</p><span class="st on">Open</span></div>
-  <div class="r rv"><b>United Kingdom</b><span class="h">Masis V</span><p>Quality answers, social value and mobilisation for Find a Tender and Contracts Finder notices.</p><span class="st on">Open</span></div>
-  <div class="r rv"><b>Australia</b><span class="h">Masis V</span><p>Responses to the evaluation criteria on AusTender, buy.nsw and VendorPanel.</p><span class="st on">Open</span></div>
-  <div class="r rv"><b>Canada</b><span class="h">Masis V</span><p>Technical bids in English or French on CanadaBuys and SEAO.</p><span class="st on">Open</span></div>
-  <div class="r rv"><b>Foreign estates</b><span class="h">ARCHE</span><p>US refunds held by companies in insolvency abroad.</p><span class="st on">Open</span></div>
-  <div class="r rv"><b>Private projects</b><span class="h">Nisibis Partners</span><p>Hotels, car dealerships and fleets, energy, healthcare, industry and protection.</p><span class="st on">Open</span></div>
+  <div class="r rv"><b>United States</b><span class="h">ARCHE · Masis V</span><p>Refunds, drawback, protests and CIT actions held by bankruptcy estates. Bid writing for federal, state and local solicitations.</p></div>
+  <div class="r rv"><b>United Kingdom</b><span class="h">Masis V</span><p>Quality answers, social value and mobilisation for Find a Tender and Contracts Finder notices.</p></div>
+  <div class="r rv"><b>Australia</b><span class="h">Masis V</span><p>Responses to the evaluation criteria on AusTender, buy.nsw and VendorPanel.</p></div>
+  <div class="r rv"><b>Canada</b><span class="h">Masis V</span><p>Technical bids in English or French on CanadaBuys and SEAO.</p></div>
+  <div class="r rv"><b>Foreign estates</b><span class="h">ARCHE</span><p>US refunds held by companies in insolvency abroad.</p></div>
+  <div class="r rv"><b>Private projects</b><span class="h">Nisibis Partners</span><p>Hotels, car dealerships and fleets, energy, healthcare, industry and protection.</p></div>
  </div>
 </div></section>
 
@@ -404,9 +403,9 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
  <figure class="rv"><img src="img/founder.jpg" alt="Portrait of Sevan Louis, founder of Nairion, in black and white." loading="lazy"></figure>
  <div>
   <p class="lab rv">Founder</p>
-  <h2 class="rv">A name <span class="g">behind every&nbsp;file.</span></h2>
-  <p class="rv d1">Sevan Louis founded ARCHE Strategic, Masis V and Nisibis Partners, and leads the group. Clients and partners know who answers for their file.</p>
-  <div class="who rv d2"><b>Sevan Louis, Founder &amp; Principal</b><a href="https://www.linkedin.com/in/sevan-louis/">LinkedIn →</a></div>
+  <h2 class="rv">A name <span class="g">behind every&nbsp;matter.</span></h2>
+  <p class="rv d1">Sevan Louis founded ARCHE Strategic, Masis V and Nisibis Partners, and leads the group. Clients and partners know who answers to them.</p>
+  <div class="who rv d2"><b>Sevan Louis, Founder &amp; Principal</b><a href="/founder/">Read more →</a></div>
  </div>
 </div></section>
 </main>
@@ -420,7 +419,6 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
   <div class="team rv d2">
    <div><b>Sevan Louis</b><span>Founder &amp; Principal</span><a href="mailto:sevan@nairion.com">sevan@nairion.com</a></div>
    <div><b>Mike Harrington</b><span>Head of Relationships</span><a href="mailto:mike@nairion.com">mike@nairion.com</a></div>
-   <div><b>Daniel Whitaker</b><span>Chief Technology Officer</span><a href="mailto:tech@nairion.com">tech@nairion.com</a></div>
   </div>
  </div>
 </section>
@@ -428,10 +426,9 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
 <footer class="big"><div class="wrap">
  <div class="cols">
   <div><a class="brand" href="#top"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11a6 6 0 0 1 12 0v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20.6" cy="20.4" r="2" fill="#c3a46b"/></svg>Nairion</a>
-   <p class="blurb">A private group of specialist firms. Money owed, contracts to win, projects to build.</p>
-   <button class="btn sm" data-open>Write to us</button></div>
+   <p class="blurb">A private group of specialist firms. Money owed, contracts to win, projects to build.</p></div>
   <div><h4>The firms</h4><ul><li><a href="https://archestrategicllc.com">ARCHE Strategic</a></li><li><a href="https://masisvltd.com">Masis V</a></li><li><a href="https://nisibispartners.com">Nisibis Partners</a></li></ul></div>
-  <div><h4>Nairion</h4><ul><li><a href="#what">Start here</a></li><li><a href="#record">From the record</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#founder">Founder</a></li></ul></div>
+  <div><h4>Nairion</h4><ul><li><a href="#what">Start here</a></li><li><a href="#record">Public record</a></li><li><a href="#approach">How we work</a></li><li><a href="#coverage">Coverage</a></li><li><a href="/founder/">Founder</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="mailto:contact@nairion.com">contact@nairion.com</a></li><li><a href="mailto:sevan@nairion.com">sevan@nairion.com</a></li><li><a href="https://www.linkedin.com/company/nairion/">LinkedIn</a></li></ul></div>
  </div>
  <div class="legal">Nairion is the name of a private group of specialist firms: ARCHE Strategic LLC, a Wyoming limited liability company (30 N Gould St, Ste R, Sheridan, WY 82801, United States), Masis V Ltd, registered in England and Wales, company no. 17520754 (71-75 Shelton Street, Covent Garden, London WC2H 9JQ), and Nisibis Partners, which contracts through either company. Nairion is not itself an incorporated entity. Nairion and its firms do not lend, do not act as a law firm and do not give legal or investment advice. ARCHE is not a licensed customs broker; customs filings are made by the importer of record or a licensed broker. Figures quoted come from public records cited beside them. © 2026 Nairion.</div>
@@ -456,7 +453,7 @@ footer.big .blurb{margin:16px 0 20px;max-width:24em}
    <label class="full"><span id="msgl">What should we know?</span><textarea name="msg" id="msg" rows="3" required></textarea></label>
    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   </form>
-  <div class="foot"><small id="mnote" role="status">Please do not send sealed or privileged material at this stage.</small><button class="btn" type="submit" form="mf">Send <span>→</span></button></div>
+  <div class="foot"><small id="mnote" role="status">Please do not send sealed or privileged material at this stage. <a href="/privacy/">Privacy</a></small><button class="btn" type="submit" form="mf">Send <span>→</span></button></div>
   </div>
   <div id="mok" hidden tabindex="-1"><i class="ok" aria-hidden="true"></i><h3>Received.</h3><p class="sub">We reply in writing, usually within one business day.</p><button class="btn" type="button" data-close>Close</button></div>
  </div>
